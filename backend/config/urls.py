@@ -15,8 +15,24 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
+from django.urls import path, include
+from dj_rest_auth.views import (
+    LoginView,
+    LogoutView,
+    UserDetailsView,
+)
+from dj_rest_auth.registration.views import (
+    RegisterView,
+)
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+
+    #Core auth endpoints
+    path('auth/login', LoginView.as_view(), name="rest_login"),
+    path('auth/logout', LogoutView.as_view(), name="rest_logout"),
+    path('auth/user', UserDetailsView.as_view(), name="rest_user_details"),
+
+    #User Registration endpoints
+    path('auth/registration/', RegisterView.as_view(), name="rest_registration"),
 ]
