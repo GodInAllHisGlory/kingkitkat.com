@@ -1,15 +1,15 @@
 import { useState } from 'react';
 import { Outlet } from 'react-router';
+import { apiLogout } from './api/auth';
 import './App.css';
 
 function App() {
-  const [count, setCount] = useState(0)
 
   return (
     <>
       <div id="header">
         <span id="title">Kingkitkat</span>
-        <button id="logout">Logout</button>
+        <button id="logout" onClick={apiLogout}>Logout</button>
       </div>
       <Outlet />
       

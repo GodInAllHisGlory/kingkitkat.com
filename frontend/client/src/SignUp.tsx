@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { apiRegister } from './api/auth';
+import { apiRegister, apiLogin } from './api/auth';
 import "./SignUp.css";
 
 function SignUp() {
@@ -23,11 +23,19 @@ function SignUp() {
             password1: password1,
             password2: password2
         }));
-        
-        setUsernameError(errors.username);
-        setEmailError(errors.email);
-        setPassword1Error(errors.password1);
-        setPassword2Error(errors.password2);
+
+        if(errors !== ''){
+            setUsernameError(errors.username);
+            setEmailError(errors.email);
+            setPassword1Error(errors.password1);
+            setPassword2Error(errors.password2);
+        }else{
+            apiLogin(JSON.stringify({
+            username: username,
+            email: email,
+            password: password1
+        }));
+        }
   };
 
     return(
