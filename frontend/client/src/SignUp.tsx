@@ -1,6 +1,14 @@
 import { useState } from "react";
-import { apiRegister, apiLogin } from './api/auth';
+import { APIError } from "./api/APIError";
+import { authServices } from './api/auth';
 import "./SignUp.css";
+
+type SignupErrors = {
+    username?: string;
+    email?: string;
+    password1?: string;
+    password2?: string;
+};
 
 function SignUp() {
     const [username, setUsername] = useState('');
@@ -15,26 +23,30 @@ function SignUp() {
 
     const sendSignUp = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault(); 
-    
-    const errors = await apiRegister(
-        JSON.stringify({
+
+    let login: boolean = await authServices.registerUser({
             username: username,
             email: email,
             password1: password1,
             password2: password2
-        }));
+        }).then(res => res.ok).catch(err => {
+            if(err instanceof APIError && err.status == 400){
+                const errors = err.data as SignupErrors;
 
-        if(errors !== ''){
-            setUsernameError(errors.username);
-            setEmailError(errors.email);
-            setPassword1Error(errors.password1);
-            setPassword2Error(errors.password2);
-        }else{
-            apiLogin(JSON.stringify({
-            username: username,
-            email: email,
-            password: password1
-        }));
+                setUsernameError(errors.username ?? '');
+                setEmailError(errors.email ?? '');
+                setPassword1Error(errors.password1 ?? '');
+                setPassword2Error(errors.password2 ?? '');
+            }
+            return false;
+        });
+
+        if (login){
+            authServices.login({
+                username: username,
+                email: email,
+                password: password1
+            });
         }
   };
 

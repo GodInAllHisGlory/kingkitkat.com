@@ -2,6 +2,8 @@ import { Link } from 'react-router';
 import './Home.css';
 
 function Home(){
+    // apiFetch('/auth/user', {method: 'GET'}).then(res => console.log(res.ok));
+
     return(
         <div>
             <h1>Welcome to Kingkitkat.com</h1>
