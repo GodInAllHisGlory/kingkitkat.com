@@ -11,10 +11,10 @@ type SignupErrors = {
 };
 
 function SignUp() {
-    const [username, setUsername] = useState('');
-    const [email, setEmail] = useState('');
-    const [password1, setPassword1] = useState('');
-    const [password2, setPassword2] = useState('');
+    const [username, updateUsername] = useState('');
+    const [email, updateEmail] = useState('');
+    const [password1, updatePassword1] = useState('');
+    const [password2, updatePassword2] = useState('');
 
     const [usernameError, setUsernameError] = useState('');
     const [emailError, setEmailError] = useState('');
@@ -55,22 +55,22 @@ function SignUp() {
             <form onSubmit={sendSignUp}>
                 <div>
                     <label>Username: </label>
-                    <input name="username" type="text" value={username} onChange={(e) => setUsername(e.target.value)} ></input>
+                    <input name="username" type="text" value={username} onChange={(e) => updateUsername(e.target.value)} ></input>
                     <label className='error'>{usernameError}</label>
                 </div>
                 <div>
                     <label>Email: </label>
-                    <input name="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)}></input>
+                    <input name="email" type="email" value={email} onChange={(e) => updateEmail(e.target.value)}></input>
                     <label className='error'>{emailError}</label>
                 </div>
                 <div>
                     <label>Password: </label>
-                    <input name="password1" type="password" value={password1} onChange={(e) => setPassword1(e.target.value)}></input>
+                    <input name="password1" type="password" value={password1} onChange={(e) => updatePassword1(e.target.value)}></input>
                     <label className='error'>{password1Error}</label>
                 </div>
                 <div>
                     <label>Confirm Password: </label>
-                    <input name="password2" type="password" value={password2} onChange={(e) => setPassword2(e.target.value)}></input>
+                    <input name="password2" type="password" value={password2} onChange={(e) => updatePassword2(e.target.value)}></input>
                     <label className='error'>{password2Error}</label>
                 </div>
                 <button type="submit">Sign Up</button>
