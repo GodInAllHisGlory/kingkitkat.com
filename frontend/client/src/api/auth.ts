@@ -1,46 +1,38 @@
 import { apiFetch } from "./client";
+import { API_ENDPOINTS } from "./endpoints";
 import * as cookie from "cookie";
-const API_URL = import.meta.env.VITE_API_URL;
 
-//Doesn't use apiFetch found in client.ts because the 400 error messages are needed to tell the user how to create their account correctly
-export async function apiRegister(body: string) {
-    const res = await fetch(`${API_URL}/auth/registration/`, {
-        method: "POST",
-        credentials: 'include',
-        headers: {"Content-Type": "application/json"},
-        body: body,
-    });
+export const authServices = {
+    registerUser: (userData: Object) => {
+        return apiFetch(API_ENDPOINTS.auth.register, {
+            method: 'POST',
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify(userData),
+        });
+    },
 
-    if(!res.ok) {
-        if(res.status == 400){
-            return res.json();
-        }
-        return res.status;
-    }
+    login: (credentials: Object) => {
+        return apiFetch(API_ENDPOINTS.auth.login, {
+            method: 'POST',
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify(credentials),
+        })
+    },
 
-    return '';
+    logout: () => {
+        return apiFetch(API_ENDPOINTS.auth.logout, {
+            method: 'POST',
+            headers: {"Content-Type": "application/json"},
+            'X-CSRFToken': getCSFRToken(),
+        })
+    },
 }
 
-export async function apiLogout() {
+function getCSFRToken(){
     const csrftoken = cookie.parseCookie(document.cookie).csrftoken;
     if (!csrftoken) {
-        throw new Error("You must be signed in ");
+        throw new Error("CSFR-Token missing.");
         return;
     }
-
-    console.log(apiFetch('/auth/logout',{
-        method: "POST",
-        headers: {
-        'Content-Type': 'application/json',
-        'X-CSRFToken': csrftoken,
-        }
-    }));
-}
-
-export async function apiLogin(body: string) {
-    apiFetch("/auth/login", {    
-        method: "POST",
-        headers: {"Content-Type": "application/json"},
-        body: body
-    })
+    return csrftoken;
 }
